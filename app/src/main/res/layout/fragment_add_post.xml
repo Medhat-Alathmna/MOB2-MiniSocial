@@ -1,0 +1,13 @@
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Title" android:text="@string/publish_title"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" style="@style/Caption" android:text="@string/publish_subtitle"/>
+        <androidx.appcompat.widget.AppCompatEditText android:id="@+id/postText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" style="@style/Field" android:inputType="textCapSentences|textMultiLine"
+            android:minLines="6" android:gravity="top|start" android:hint="@string/post_hint"/>
+        <TextView android:id="@+id/count" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" style="@style/Caption" android:gravity="end"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/publish" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/publish" android:textColor="@color/card"
+            android:background="@drawable/publish_button" app:backgroundTint="@null"/>
+        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:accessibilityLiveRegion="polite" style="@style/Copy" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

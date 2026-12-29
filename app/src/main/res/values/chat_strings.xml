@@ -1,0 +1,11 @@
+<resources>
+    <string name="chat_notice">Everyone who signs in, including future members, can read this chat.</string>
+    <string name="empty_chat">No messages yet</string>
+    <string name="send">Send</string>
+    <string name="sent">Sent</string>
+    <string name="pending">Pending</string>
+    <string name="you">You</string>
+    <string name="message_hint">Message</string>
+    <string name="no_name">Name unavailable</string>
+    <string name="waiting_chat">Connecting…</string>
+</resources>

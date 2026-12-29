@@ -1,0 +1,5 @@
+<resources>
+    <string name="feed_title">Latest posts</string>
+    <string name="empty_feed">No posts yet</string>
+    <string name="reading">Loading posts…</string>
+</resources>

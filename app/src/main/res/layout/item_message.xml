@@ -1,0 +1,12 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginBottom="10dp">
+    <LinearLayout android:id="@+id/bubble" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp" android:layout_marginStart="8dp" android:layout_marginEnd="8dp">
+        <TextView android:id="@+id/author" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textDirection="firstStrongLtr" style="@style/Label" android:textColor="@color/accent"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/nameRetry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" style="@style/Link" android:text="@string/retry"/>
+        <TextView android:id="@+id/body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textDirection="firstStrongLtr" style="@style/Copy"/>
+        <LinearLayout android:id="@+id/info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Label" android:text="@string/you"/>
+            <TextView android:id="@+id/delivery" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" style="@style/Caption"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

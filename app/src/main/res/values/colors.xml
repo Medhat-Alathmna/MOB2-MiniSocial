@@ -1,0 +1,12 @@
+<resources>
+    <color name="paper">#F6F7FB</color>
+    <color name="card">#FFFFFF</color>
+    <color name="ink">#17233D</color>
+    <color name="muted">#516078</color>
+    <color name="accent">#4B40CE</color>
+    <color name="tint">#EAE9FF</color>
+    <color name="line">#DBDFEC</color>
+    <color name="teal">#00695C</color>
+    <color name="mint">#D6F6EB</color>
+    <color name="error">#A52138</color>
+</resources>

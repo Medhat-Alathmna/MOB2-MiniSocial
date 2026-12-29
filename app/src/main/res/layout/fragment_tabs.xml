@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:layoutDirection="ltr">
+    <TextView android:id="@+id/brandTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_name" android:fontFamily="sans-serif-medium" android:gravity="center_vertical"
+        android:textSize="21sp" android:drawablePadding="10dp" android:textColor="@color/ink"
+        android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="8dp" android:paddingBottom="8dp"
+        android:background="@color/card" app:drawableStartCompat="@drawable/brand"/>
+    <com.google.android.material.tabs.TabLayout android:id="@+id/tabs" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/card"
+        app:tabMode="auto" app:tabGravity="fill" app:tabMinWidth="68dp" app:tabPaddingStart="4dp" app:tabPaddingEnd="4dp"
+        app:tabIndicatorColor="@color/accent" app:tabSelectedTextColor="@color/accent" app:tabTextColor="@color/muted" />
+    <androidx.viewpager.widget.ViewPager android:id="@+id/pager" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+</LinearLayout>

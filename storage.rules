@@ -1,0 +1,14 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /profilePhotos/{uid}/{file} {
+      function mine() {
+        return request.auth != null && request.auth.uid == uid &&
+          file.matches('[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.jpg');
+      }
+      allow get, delete: if mine();
+      allow create: if mine() && resource == null && request.resource.contentType == 'image/jpeg' &&
+        request.resource.size > 0 && request.resource.size <= 2097152;
+    }
+  }
+}

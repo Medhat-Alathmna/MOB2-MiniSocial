@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function owner(id) { return signedIn() && request.auth.uid == id; }
+    function validText(value, limit) {
+      return value is string && value.size() <= limit && value.matches('(?s).*[^\\s\\p{Z}].*');
+    }
+    function namePath(id) { return /databases/$(database)/documents/displayNames/$(id); }
+    function profilePath(id) { return /databases/$(database)/documents/profiles/$(id); }
+    function validPhoto(url, id) {
+      return url == null || (url is string && id.matches('[A-Za-z0-9_-]+') &&
+        url.matches('https://firebasestorage\\.googleapis\\.com/v0/b/[A-Za-z0-9.-]+/o/profilePhotos%2F' +
+          id + '%2F[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.jpg\\?alt=media'));
+    }
+    match /displayNames/{id} {
+      function validName() {
+        return request.resource.data.keys().hasOnly(['displayName']) &&
+          validText(request.resource.data.displayName, 60) &&
+          !request.resource.data.displayName.matches('(?s).*[\\n\\r].*');
+      }
+      allow get: if signedIn();
+      allow create: if owner(id) && validName() && existsAfter(profilePath(id));
+      allow update: if owner(id) && validName() &&
+        getAfter(profilePath(id)).data.revision == get(profilePath(id)).data.revision + 1;
+    }
+    match /posts/{postId} {
+      allow read: if signedIn();
+      allow create: if signedIn() &&
+        request.resource.data.keys().hasOnly(['authorId','authorName','text','createdAt']) &&
+        request.resource.data.authorId == request.auth.uid &&
+        request.resource.data.authorName == get(namePath(request.auth.uid)).data.displayName &&
+        validText(request.resource.data.text, 2000) && request.resource.data.createdAt == request.time;
+    }
+    match /profiles/{id} {
+      function validProfile(d) {
+        let avatar = d.get('avatarId', null);
+        return d.keys().hasOnly(['bio','revision','photoDownloadUrl','avatarId']) &&
+          (avatar == null || (d.photoDownloadUrl == null && avatar is string &&
+            avatar in ['fox','cat','panda','frog','bunny','bear'])) &&
+          d.bio is string && d.bio.size() <= 300 && d.revision is int &&
+          validPhoto(d.photoDownloadUrl, id) && existsAfter(namePath(id));
+      }
+      allow get: if owner(id);
+      allow create: if owner(id) && validProfile(request.resource.data) &&
+        request.resource.data.revision == 1 && request.resource.data.bio == '' &&
+        request.resource.data.photoDownloadUrl == null &&
+        request.resource.data.get('avatarId', null) == null;
+      allow update: if owner(id) && validProfile(request.resource.data) &&
+        request.resource.data.revision == resource.data.revision + 1 &&
+        (request.resource.data.bio != resource.data.bio ||
+         request.resource.data.photoDownloadUrl != resource.data.photoDownloadUrl ||
+         request.resource.data.get('avatarId', null) != resource.data.get('avatarId', null) ||
+         getAfter(namePath(id)).data.displayName != get(namePath(id)).data.displayName);
+    }
+  }
+}

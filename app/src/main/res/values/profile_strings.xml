@@ -1,0 +1,19 @@
+<resources>
+    <string name="change_photo">Change photo</string>
+    <string name="preview">Preview • not saved</string>
+    <string name="image_desc">Your profile photo</string>
+    <string name="no_photo">No photo yet</string>
+    <string name="change_avatar">Change avatar</string>
+    <string name="choose_avatar">Choose an avatar</string>
+    <string name="avatar_label">%1$s avatar</string>
+    <string name="cancel">Cancel</string>
+    <string name="cancel_photo">Discard preview</string>
+    <string name="bio">Bio</string>
+    <string name="bio_hint">Write a short introduction</string>
+    <string name="save">Save</string>
+    <string name="profile_saved">Profile updated</string>
+    <string name="conflict">Your profile changed on another device. Review the latest details and edit again.</string>
+    <string name="bad_photo">Choose a readable image up to 32 MiB.</string>
+    <string name="unchanged">No changes to save.</string>
+    <string name="profile_details">Your profile</string>
+</resources>

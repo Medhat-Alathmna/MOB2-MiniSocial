@@ -1,0 +1,16 @@
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp" android:gravity="center_vertical" android:layoutDirection="ltr">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_name" android:textSize="22sp" android:textColor="@color/accent"
+            android:fontFamily="sans-serif-medium" android:gravity="center_vertical" app:drawableStartCompat="@drawable/brand" android:drawablePadding="12dp" />
+        <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32dp" style="@style/Title" />
+        <TextView android:id="@+id/subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" style="@style/Caption" />
+        <androidx.appcompat.widget.AppCompatEditText android:id="@+id/displayName" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" style="@style/Field" android:hint="@string/display_name" android:inputType="textPersonName" android:autofillHints="name" />
+        <androidx.appcompat.widget.AppCompatEditText android:id="@+id/email" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" style="@style/Field" android:hint="@string/email" android:inputType="textEmailAddress" android:autofillHints="emailAddress"/>
+        <androidx.appcompat.widget.AppCompatEditText android:id="@+id/password" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" style="@style/Field" android:hint="@string/password" android:inputType="textPassword" android:autofillHints="password" />
+        <TextView android:id="@+id/error" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:accessibilityLiveRegion="polite" android:textColor="@color/error" />
+        <ProgressBar android:id="@+id/progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_gravity="center" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/submit" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/alternate" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Link" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

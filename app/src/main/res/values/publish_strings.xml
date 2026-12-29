@@ -1,0 +1,10 @@
+<resources>
+    <string name="publish_title">Write a post</string>
+    <string name="publish_subtitle">Your name and post will appear on Home for everyone in MiniSocial.</string>
+    <string name="post_hint">What\'s on your mind?</string>
+    <string name="publish">Publish</string>
+    <string name="post_success">Post published</string>
+    <string name="verify_post">Check status</string>
+    <string name="post_wait">Waiting for confirmation. Check this post before publishing again.</string>
+    <string name="post_count">%1$d / 2000</string>
+</resources>

@@ -1,0 +1,27 @@
+<resources>
+    <string name="welcome">Welcome back</string>
+    <string name="subtitle">Log in to catch up with your community.</string>
+    <string name="start">Join MiniSocial</string>
+    <string name="new_subtitle">Choose a name for your posts and messages.</string>
+    <string name="login">Log in</string>
+    <string name="create">Create account</string>
+    <string name="signup">Sign up</string>
+    <string name="finish">Finish profile</string>
+    <string name="finish_subtitle">Add a display name to finish setting up your account.</string>
+    <string name="finish_error">Your account exists. Try saving your profile again.</string>
+    <string name="next">Continue</string>
+    <string name="display_name">Display name</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="login_failed">Could not log in. Check your details and connection.</string>
+    <string name="signup_failed">Could not create an account. Check your details or try logging in.</string>
+    <string name="email_error">Enter a valid email address.</string>
+    <string name="password_error">Enter your password.</string>
+    <string name="checking">Checking your session…</string>
+    <string name="registered">Account created</string>
+    <string name="signed_in">Logged in</string>
+    <string name="home">Home</string>
+    <string name="add_post">Add Post</string>
+    <string name="chat">Chat</string>
+    <string name="profile">Profile</string>
+</resources>
